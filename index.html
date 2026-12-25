@@ -2,13 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>INAS Ops</title>
+<title>WYLD Ops</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#4b413a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="INAS Ops">
+<meta name="apple-mobile-web-app-title" content="WYLD Ops">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -19,10 +19,10 @@
 #off{display:none;position:fixed;z-index:99999;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;color:#4b413a;padding:12px 14px;border-radius:14px;font:13px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 </style>
 </head><body>
-<div id="ld"><img src="icon-512.png" alt="INAS"><b id="ldt">Opening INAS Ops…</b></div>
-<div id="off">No internet connection. INAS Ops needs a connection to load your data.</div>
+<div id="ld"><img src="icon-512.png" alt="WYLD"><b id="ldt">Opening WYLD Ops…</b></div>
+<div id="off">No internet connection. WYLD Ops needs a connection to load your data.</div>
 <script>
-/* INAS Ops shell: talks to the INAS Ops server without Google sign-in cookies,
+/* WYLD Ops shell: talks to the WYLD Ops server without Google sign-in cookies,
    so it opens on any phone, even one signed in to several Google accounts. Login = name + PIN. */
 var EXEC='https://script.google.com/macros/s/AKfycbw9EUhjbMeOSCJXLczwLmfiU0N0kCYUiSRQJWehOnEpIaPOaZ54-m2Xy8JuF1zLTXnM/exec';
 function rpc(fn,args){return fetch(EXEC,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
@@ -33,16 +33,16 @@ function mkRun(){var ok=function(){},ko=function(){};var p=new Proxy({},{get:fun
 window.google={script:{get run(){return mkRun()},host:{close:function(){},setHeight:function(){},setWidth:function(){}}}};
 var MOUNTED=false,ld=document.getElementById('ld');
 function hideLd(){if(ld&&ld.parentNode){ld.style.opacity=0;setTimeout(function(){ld.remove()},450)}}
-function fail(m){var t=document.getElementById('ldt');if(t){t.textContent='Could not open INAS Ops: '+m;var b=document.createElement('button');b.textContent='Try again';b.onclick=function(){location.reload()};ld.appendChild(b)}}
+function fail(m){var t=document.getElementById('ldt');if(t){t.textContent='Could not open WYLD Ops: '+m;var b=document.createElement('button');b.textContent='Try again';b.onclick=function(){location.reload()};ld.appendChild(b)}}
 function mount(o){
  var d=new DOMParser().parseFromString(o.ui,'text/html'),b=new DOMParser().parseFromString(o.bridge,'text/html');
  [].slice.call(d.head.children).concat([].slice.call(b.head.children)).forEach(function(n){if(n.tagName==='SCRIPT'||n.tagName==='TITLE'||(n.tagName==='META'&&/viewport|Content-Security/i.test(n.getAttribute('name')||n.getAttribute('http-equiv')||'')))return;document.head.appendChild(document.importNode(n,true))});
  var js=[];[d,b].forEach(function(x){x.querySelectorAll('script').forEach(function(s){js.push(s.textContent);s.parentNode.removeChild(s)})});
  b.querySelectorAll('style').forEach(function(s){document.head.appendChild(document.importNode(s,true))});
  var keep=[document.getElementById('off')];document.body.className=d.body.className;document.body.innerHTML=d.body.innerHTML;keep.forEach(function(k){if(k)document.body.appendChild(k)});
- document.title='INAS Ops';MOUNTED=true;js.forEach(function(t){var s=document.createElement('script');s.text=t;document.body.appendChild(s)})}
+ document.title='WYLD Ops';MOUNTED=true;js.forEach(function(t){var s=document.createElement('script');s.text=t;document.body.appendChild(s)})}
 function save(r,v){try{localStorage.setItem('inas_ui',r);localStorage.setItem('inas_ui_v',v)}catch(x){try{localStorage.removeItem('inas_ui');localStorage.removeItem('inas_ui_v')}catch(y){}}}
-function banner(){var b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;background:#424242;color:#fff;padding:10px 14px;border-radius:20px;font:13px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';b.textContent='A new version of INAS Ops is ready · tap to reload';b.onclick=function(){location.reload()};document.body.appendChild(b)}
+function banner(){var b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;background:#424242;color:#fff;padding:10px 14px;border-radius:20px;font:13px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';b.textContent='A new version of WYLD Ops is ready · tap to reload';b.onclick=function(){location.reload()};document.body.appendChild(b)}
 var cv=null,cu=null;try{cv=localStorage.getItem('inas_ui_v');cu=localStorage.getItem('inas_ui')}catch(e){}
 if(cv&&cu){
  try{mount(JSON.parse(cu));hideLd()}catch(e){MOUNTED=false}

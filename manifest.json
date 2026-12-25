@@ -1,7 +1,7 @@
 {
-  "name": "INAS Ops",
-  "short_name": "INAS Ops",
-  "description": "INAS project operations · tasks, daily report, documents, progress",
+  "name": "WYLD Ops",
+  "short_name": "WYLD Ops",
+  "description": "WYLD project operations · tasks, daily report, documents, progress",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

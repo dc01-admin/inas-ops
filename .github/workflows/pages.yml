@@ -1,4 +1,4 @@
-name: Deploy INAS Ops app
+name: Deploy WYLD Ops app
 on:
   push:
     branches: [main]
