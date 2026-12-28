@@ -1,6 +1,3 @@
-// WYLD Ops Lite: the app opens from the phone, with or without signal. New versions load in the background.
-const C='wyld-web-261228-6548',SHELL=['./','index.html','manifest.json','m.woff2','../icon-192.png','../icon-512.png','../apple-touch-icon.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('wyld-web-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('message',e=>{if(e.data==='go')self.skipWaiting()});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true}).then(h=>h||(e.request.mode==='navigate'?c.match('index.html'):null)||fetch(e.request))))});
+// This app moved to https://wyld-ops.pages.dev/web/. Remove the old offline copy so the forwarding page shows.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('wyld-web-')).map(x=>caches.delete(x)))).then(()=>self.registration.unregister()).then(()=>self.clients.matchAll({type:'window'})).then(c=>c.forEach(w=>w.navigate(w.url).catch(()=>{})))));
