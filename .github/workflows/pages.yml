@@ -33,7 +33,7 @@ jobs:
           im.resize((180, 180), Image.LANCZOS).save('apple-touch-icon.png')
           m = Image.new('RGB', (512, 512), (75, 65, 58)); s = im.resize((400, 400), Image.LANCZOS); m.paste(s, (56, 56)); m.save('icon-maskable-512.png')
           PY
-          mkdir -p _site && cp index.html manifest.json sw.js icon-*.png apple-touch-icon.png _site/ && touch _site/.nojekyll
+          mkdir -p _site && cp index.html manifest.json sw.js icon-*.png apple-touch-icon.png _site/ && cp -r lite web _site/ && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
